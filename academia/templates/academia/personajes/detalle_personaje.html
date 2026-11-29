@@ -1,0 +1,25 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Detalle del personaje{% endblock %}
+
+{% block content %}
+
+<section class="detalle">
+    <img
+    src="{% static 'img/calavera.png' %}"
+    alt=""
+    class="icono-tarjeta"
+>
+    <h2>{{ personaje.nombre }}</h2>
+
+    <p><strong>Especie:</strong> {{ personaje.get_especie_display }}</p>
+    <p><strong>Procedencia:</strong> {{ personaje.procedencia }}</p>
+    <p><strong>Poder especial:</strong> {{ personaje.poder_especial }}</p>
+    <p><strong>Fecha de incorporación:</strong> {{ personaje.fecha_incorporacion }}</p>
+    <p><strong>Popularidad:</strong> {{ personaje.get_popularidad_display }}</p>
+
+    <a href="#" class="boton">Volver</a>
+</section>
+
+{% endblock %}

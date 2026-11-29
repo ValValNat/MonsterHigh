@@ -1,0 +1,49 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Actividades | Monster High{% endblock %}
+
+{% block content %}
+
+<h2>Actividades del instituto</h2>
+
+<div class="contenedor-tarjetas">
+
+    {% for actividad in actividades %}
+
+    <article class="tarjeta">
+        <h3>{{ actividad.nombre }}</h3>
+
+        <p><strong>Fecha:</strong> {{ actividad.fecha_hora }}</p>
+        <p><strong>Duración:</strong> {{ actividad.duracion }} minutos</p>
+        <p><strong>Precio:</strong> {{ actividad.precio }} €</p>
+        <p><strong>Aula:</strong> {{ actividad.aula.nombre }}</p>
+        <p><strong>Plazas disponibles:</strong> {{ actividad.plazas_disponibles }}</p>
+
+        <h4>Personajes participantes</h4>
+
+        <ul>
+            {% for personaje in actividad.personajes.all %}
+                <li>{{ personaje.nombre }}</li>
+            {% empty %}
+                <li>No hay personajes asignados.</li>
+            {% endfor %}
+        </ul>
+
+        {% if actividad.cancelada %}
+            <span class="estado inactivo">Cancelada</span>
+        {% else %}
+            <span class="estado activo">Disponible</span>
+        {% endif %}
+
+        <a href="#" class="boton">Ver detalles</a>
+
+    </article>
+
+    {% empty %}
+        <p>No hay actividades disponibles.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

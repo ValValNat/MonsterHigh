@@ -1,0 +1,35 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Inscripción{% endblock %}
+
+{% block content %}
+
+<section class="formulario">
+
+    <h2>Inscribirme en una actividad</h2>
+
+    <p>Actividad: {{ actividad.nombre }}</p>
+    <p>Precio por plaza: {{ actividad.precio }} €</p>
+    <p>Plazas disponibles: {{ actividad.plazas_disponibles }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="num_plazas">Número de plazas:</label>
+        <input
+            type="number"
+            id="num_plazas"
+            name="num_plazas"
+            min="1"
+            max="{{ actividad.plazas_disponibles }}"
+            value="1"
+            required
+        >
+
+        <button type="submit" class="boton">Confirmar inscripción</button>
+    </form>
+
+</section>
+
+{% endblock %}

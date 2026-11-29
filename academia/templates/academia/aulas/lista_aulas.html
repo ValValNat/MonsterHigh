@@ -1,0 +1,33 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Aulas | Monster High{% endblock %}
+
+{% block content %}
+
+<h2>Nuestras aulas</h2>
+
+<div class="contenedor-tarjetas">
+
+    {% for aula in aulas %}
+
+    <article class="tarjeta">
+        <h3>{{ aula.nombre }}</h3>
+
+        <p><strong>Ubicación:</strong> {{ aula.ubicacion }}</p>
+        <p><strong>Aforo:</strong> {{ aula.aforo }}</p>
+
+        {% if aula.equipamiento_especial %}
+            <p class="estado activo">Equipamiento especial</p>
+        {% else %}
+            <p class="estado inactivo">Sin equipamiento especial</p>
+        {% endif %}
+    </article>
+
+    {% empty %}
+        <p>No hay aulas registradas.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

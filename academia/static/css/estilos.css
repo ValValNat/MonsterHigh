@@ -1,0 +1,424 @@
+
+/* =====================================
+   COLORES GENERALES
+===================================== */
+
+:root {
+    --rosa: #ff4fa3;
+    --rosa-claro: #ffd1e8;
+    --naranja: #ff8c24;
+    --amarillo: #ffe34d;
+    --morado: #7935a5;
+    --negro: #171019;
+    --blanco: #ffffff;
+}
+
+/* =====================================
+   CONFIGURACIÓN GENERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--negro);
+    min-height: 100vh;
+
+    /* Fondo con imagen */
+    background-image:
+        linear-gradient(
+            rgba(255, 211, 235, 0.78),
+            rgba(255, 226, 173, 0.78)
+        ),
+        url("../img/fondo_monster_high.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+/* Mantener el contenido por delante de las decoraciones */
+
+header,
+main,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+main {
+    width: 90%;
+    max-width: 1150px;
+    margin: 45px auto;
+    min-height: 65vh;
+}
+
+/* =====================================
+   DECORACIONES PNG
+===================================== */
+
+.decoraciones {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.decoracion {
+    position: absolute;
+    width: 110px;
+    height: auto;
+    opacity: 0.85;
+}
+
+/* Murciélago: esquina superior derecha */
+
+.murcielago {
+    top: 125px;
+    right: 20px;
+    width: 115px;
+    transform: rotate(12deg);
+}
+
+/* Estrella: esquina inferior izquierda */
+
+.estrella {
+    bottom: 35px;
+    left: 20px;
+    width: 85px;
+    transform: rotate(-15deg);
+}
+
+/* Fantasma: lateral izquierdo */
+
+.fantasma {
+    top: 48%;
+    left: 12px;
+    width: 95px;
+    transform: rotate(-10deg);
+}
+
+/* Telaraña: esquina superior izquierda */
+
+.telarana {
+    top: 0;
+    left: 0;
+    width: 145px;
+}
+
+/* =====================================
+   CABECERA
+===================================== */
+
+header {
+    background-color: var(--naranja);
+    border-bottom: 6px solid var(--negro);
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    color: var(--amarillo);
+    font-size: 45px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+
+    /* Contorno del título */
+    -webkit-text-stroke: 2px var(--negro);
+    text-shadow: 3px 4px var(--negro);
+}
+
+/* =====================================
+   MENÚ DE NAVEGACIÓN
+===================================== */
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    background-color: var(--rosa);
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 18px;
+    border: 3px solid var(--negro);
+    border-radius: 5px;
+    box-shadow: 3px 3px var(--negro);
+    transition: 0.2s;
+}
+
+nav a:nth-child(even) {
+    background-color: var(--morado);
+}
+
+nav a:hover {
+    background-color: var(--amarillo);
+    color: var(--negro);
+    transform: translateY(-4px);
+}
+
+/* =====================================
+   TÍTULOS
+===================================== */
+
+h2 {
+    color: var(--rosa);
+    font-size: 34px;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 900;
+    text-transform: uppercase;
+
+    -webkit-text-stroke: 1px var(--negro);
+    text-shadow: 2px 3px var(--negro);
+}
+
+h3 {
+    color: var(--morado);
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+/* =====================================
+   BIENVENIDA
+===================================== */
+
+.bienvenida {
+    background-color: var(--amarillo);
+    border: 4px solid var(--negro);
+    border-radius: 12px;
+    padding: 55px 25px;
+    text-align: center;
+    box-shadow: 7px 7px var(--negro);
+    margin-bottom: 45px;
+}
+
+.bienvenida h2 {
+    color: var(--naranja);
+    font-size: 38px;
+}
+
+.bienvenida p {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* =====================================
+   TARJETAS
+===================================== */
+
+.contenedor-tarjetas,
+.accesos {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(240px, 1fr)
+    );
+    gap: 28px;
+}
+
+.tarjeta {
+    background-color: var(--blanco);
+    padding: 25px;
+    border: 4px solid var(--negro);
+    border-radius: 10px;
+    box-shadow: 6px 6px var(--negro);
+    transition: 0.2s;
+}
+
+.tarjeta:nth-child(3n+1) {
+    background-color: #ffe0ed;
+}
+
+.tarjeta:nth-child(3n+2) {
+    background-color: #fff0b8;
+}
+
+.tarjeta:nth-child(3n) {
+    background-color: #e8d5ff;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px) rotate(-1deg);
+    box-shadow: 9px 9px var(--negro);
+}
+
+.tarjeta p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   DETALLES
+===================================== */
+
+.detalle,
+.formulario {
+    background-color: var(--blanco);
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 35px;
+    border: 4px solid var(--negro);
+    border-radius: 10px;
+    box-shadow: 7px 7px var(--negro);
+}
+
+.detalle p {
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   BOTONES
+===================================== */
+
+.boton {
+    display: inline-block;
+    background-color: var(--naranja);
+    color: var(--negro);
+    padding: 12px 20px;
+    border: 3px solid var(--negro);
+    border-radius: 5px;
+    box-shadow: 3px 3px var(--negro);
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.boton:hover {
+    background-color: var(--rosa);
+    color: var(--blanco);
+    transform: translateY(-3px);
+}
+
+.cancelar {
+    background-color: #e63946;
+    color: var(--blanco);
+}
+
+/* =====================================
+   ESTADOS
+===================================== */
+
+.estado {
+    display: inline-block;
+    padding: 7px 13px;
+    border: 2px solid var(--negro);
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.activo {
+    background-color: #a8edbd;
+    color: #14532d;
+}
+
+.inactivo {
+    background-color: #ffb6b6;
+    color: #8b0000;
+}
+
+/* =====================================
+   FORMULARIOS
+===================================== */
+
+.formulario form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    padding: 12px;
+    border: 3px solid var(--negro);
+    border-radius: 5px;
+    font-size: 16px;
+    background-color: #fff8fc;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 3px solid var(--rosa);
+}
+
+/* =====================================
+   PIE DE PÁGINA
+===================================== */
+
+footer {
+    background-color: var(--negro);
+    color: var(--blanco);
+    text-align: center;
+    padding: 25px;
+    border-top: 6px solid var(--rosa);
+    margin-top: 50px;
+}
+
+/* =====================================
+   MÓVILES
+===================================== */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    nav a {
+        width: 90%;
+    }
+
+    main {
+        width: 94%;
+        margin: 30px auto;
+    }
+
+    .detalle,
+    .formulario {
+        padding: 20px;
+    }
+
+    .decoracion {
+        width: 55px;
+        opacity: 0.55;
+    }
+
+    .bienvenida h2 {
+        font-size: 27px;
+    }
+}
+.icono-tarjeta {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    float: right;
+}

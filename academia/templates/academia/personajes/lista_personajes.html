@@ -1,0 +1,36 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Personajes | Monster High{% endblock %}
+
+{% block content %}
+
+<h2>Nuestros personajes</h2>
+
+<div class="contenedor-tarjetas">
+
+    {% for personaje in personajes %}
+
+    <article class="tarjeta">
+        <h3>{{ personaje.nombre }}</h3>
+
+        <p><strong>Especie:</strong> {{ personaje.get_especie_display }}</p>
+        <p><strong>Procedencia:</strong> {{ personaje.procedencia }}</p>
+        <p><strong>Poder:</strong> {{ personaje.poder_especial }}</p>
+        <p><strong>Popularidad:</strong> {{ personaje.get_popularidad_display }}</p>
+
+        {% if personaje.activo %}
+            <span class="estado activo">Activo</span>
+        {% else %}
+            <span class="estado inactivo">Inactivo</span>
+        {% endif %}
+
+    </article>
+
+    {% empty %}
+        <p>No hay personajes registrados.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

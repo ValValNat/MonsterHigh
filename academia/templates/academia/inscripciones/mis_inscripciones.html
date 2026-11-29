@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Mis inscripciones{% endblock %}
+
+{% block content %}
+
+<h2>Mis inscripciones</h2>
+
+<div class="contenedor-tarjetas">
+
+    {% for inscripcion in inscripciones %}
+
+    <article class="tarjeta">
+
+        <h3>{{ inscripcion.actividad.nombre|default:"Actividad eliminada" }}</h3>
+
+        <p><strong>Localizador:</strong> {{ inscripcion.localizador }}</p>
+        <p><strong>Fecha:</strong> {{ inscripcion.fecha_inscripcion }}</p>
+        <p><strong>Plazas:</strong> {{ inscripcion.num_plazas }}</p>
+        <p><strong>Importe:</strong> {{ inscripcion.importe_total }} €</p>
+        <p><strong>Estado:</strong> {{ inscripcion.get_estado_display }}</p>
+
+        {% if inscripcion.estado == "CON" %}
+            <form method="POST" action="#">
+                {% csrf_token %}
+                <button type="submit" class="boton cancelar">
+                    Cancelar inscripción
+                </button>
+            </form>
+        {% endif %}
+
+    </article>
+
+    {% empty %}
+        <p>Todavía no tienes inscripciones.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

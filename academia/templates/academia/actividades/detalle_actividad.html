@@ -1,0 +1,38 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Detalle de actividad{% endblock %}
+
+{% block content %}
+
+<section class="detalle">
+
+    <h2>{{ actividad.nombre }}</h2>
+
+    <p><strong>Fecha y hora:</strong> {{ actividad.fecha_hora }}</p>
+    <p><strong>Duración:</strong> {{ actividad.duracion }} minutos</p>
+    <p><strong>Precio:</strong> {{ actividad.precio }} €</p>
+    <p><strong>Aula:</strong> {{ actividad.aula.nombre }}</p>
+    <p><strong>Plazas disponibles:</strong> {{ actividad.plazas_disponibles }}</p>
+
+    <h3>Personajes participantes</h3>
+
+    <ul>
+        {% for personaje in actividad.personajes.all %}
+            <li>{{ personaje.nombre }}</li>
+        {% empty %}
+            <li>No hay personajes asignados.</li>
+        {% endfor %}
+    </ul>
+
+    {% if actividad.cancelada %}
+        <p class="estado inactivo">Esta actividad está cancelada.</p>
+    {% elif actividad.plazas_disponibles > 0 %}
+        <a href="#" class="boton">Inscribirme</a>
+    {% else %}
+        <p class="estado inactivo">No quedan plazas.</p>
+    {% endif %}
+
+</section>
+
+{% endblock %}

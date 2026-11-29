@@ -1,0 +1,46 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Monster High{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <!-- Decoraciones de la página -->
+    <div class="decoraciones">
+        <img src="{% static 'img/murcielago.png' %}" class="decoracion murcielago" alt="">
+        <img src="{% static 'img/estrella.png' %}" class="decoracion estrella" alt="">
+        <img src="{% static 'img/fantasma.png' %}" class="decoracion fantasma" alt="">
+        <img src="{% static 'img/telarana.png' %}" class="decoracion telarana" alt="">
+    </div>
+
+    <header>
+        <h1>Monster High</h1>
+
+        <nav>
+            <a href="#">Inicio</a>
+            <a href="#">Personajes</a>
+            <a href="#">Actividades</a>
+            <a href="#">Aulas</a>
+            <a href="#">Mis inscripciones</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>Monster High © 2026</p>
+    </footer>
+
+</body>
+</html>
